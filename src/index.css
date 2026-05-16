@@ -1,0 +1,34 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+  }
+  body {
+    @apply font-sans antialiased;
+  }
+}
+
+@layer utilities {
+  /* Syntax highlighting — needs specific hex values Tailwind can't inline */
+  .syn-keyword  { color: #f97583; }
+  .syn-class    { color: #79c0ff; }
+  .syn-string   { color: #a5d6ff; }
+  .syn-comment  { color: #6e7681; }
+
+  /* Hero radial glow — not achievable with Tailwind gradient utilities */
+  .hero-glow {
+    background: radial-gradient(ellipse 80% 60% at 70% 20%, rgba(59,130,246,0.12) 0%, transparent 60%);
+  }
+
+  /* Subtle grid dot background */
+  .dot-grid {
+    background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+}
